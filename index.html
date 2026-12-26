@@ -12,7 +12,7 @@
 <meta name="theme-color" content="#0b0a10">
 <link rel="icon" href="img/duskscape-logo-small.svg" type="image/svg+xml">
 <style>
-/* Plain page: words, then the desktop playing in a frame. Nothing is ever laid over a clip. */
+/* One clip at a time, with its words above it: arrows, names, arrow keys or a swipe change both. Nothing is ever laid over a clip. */
 @font-face { font-family: Unbounded; src: url(img/unbounded.woff2) format("woff2"); font-weight: 300; font-display: swap; } /* free, SIL Open Font License */
 :root { --dark: #0b0a10; --soft: #ffffffb8; --light: Bahnschrift, "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; --gutter: clamp(1.25rem, 5vw, 4rem); color-scheme: dark; scroll-behavior: smooth; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -39,24 +39,39 @@ nav .btn { padding: .4rem .9rem; color: #111; }
 nav .btn:hover { color: #111; }
 @media (max-width: 26rem) { nav .home span { position: absolute; clip-path: inset(50%); } } /* no room: the logo alone, the name still read out */
 
-.hero { padding-top: clamp(3rem, 9vh, 6rem); }
-.hero p { margin-top: .9rem; font-size: 1.125rem; }
-.acts { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.6rem; margin-top: 1.9rem; }
-.hero .frame { margin-top: clamp(2.5rem, 6vh, 4rem); }
-.pause { display: block; margin: .8rem 0 0 auto; padding: .3rem 0; border: 0; background: none; color: var(--soft); font-size: .9375rem; }
-.pause:hover { color: #fff; }
+/* as wide as lets the words, the clip and the names fit on one screen */
+.in { --w: min(72rem, max(44rem, (100svh - 18.25rem) * 16 / 9)); max-width: calc(var(--w) + 2 * var(--gutter)); }
+.view { display: grid; grid-template-columns: 1fr auto; gap: 1.4rem 2rem; padding-top: clamp(1rem, 3vh, 2.5rem); }
+.words { display: grid; } /* all in one place, so the clip never jumps when the words change */
+.words > * { grid-area: 1 / 1; visibility: hidden; }
+.words > .on { visibility: visible; }
+.words h1, .words h2 { max-width: none; font-size: clamp(1.5rem, 2.6vw, 2.25rem); line-height: 1.2; }
+.words p, .words .switch, .words .ask { margin-top: .5rem; }
+.words p { max-width: 46rem; }
+.arrows { display: flex; align-items: center; gap: .6rem; align-self: end; }
+.arrows span { min-width: 3.2rem; color: var(--soft); font-size: .9375rem; font-variant-numeric: tabular-nums; }
+.arrows button { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid #ffffff38; border-radius: 8px; background: none; }
+.arrows button:hover { border-color: #fff; background: #ffffff14; }
+.arrows svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.view .frame { grid-column: 1 / -1; touch-action: pan-y pinch-zoom; }
+.shot { visibility: hidden; }
+.shot.on { visibility: visible; }
+.shot > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.names { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; margin-top: -.4rem; font-size: .9375rem; }
+.names button { padding: .3rem 0; border: 0; border-bottom: 1px solid #0000; background: none; color: var(--soft); }
+.names button:hover { color: #fff; }
+.names [aria-current] { border-color: #fff; color: #fff; }
+.names .pause { margin-left: auto; }
 
-.part { margin-top: clamp(5rem, 14vh, 9rem); }
+.part { margin-top: clamp(5rem, 14vh, 8rem); }
 .frame { position: relative; overflow: hidden; aspect-ratio: 16 / 9; border-radius: 12px; background: #15141b; box-shadow: 0 0 0 1px #ffffff1c; }
-.frame > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 78%; }
+.frame > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .without { opacity: 0; transition: opacity .35s; }
 .plain .without { opacity: 1; }
-.cap { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 3rem; align-items: start; margin-top: 1.4rem; }
-.cap > :last-child { max-width: 30rem; }
 .switch { display: flex; gap: 1.5rem; }
 .switch button { padding: .2rem 0; border: 0; border-bottom: 1px solid #0000; background: none; color: var(--soft); }
 .switch [aria-pressed=true] { border-color: #fff; color: #fff; }
-.ask { min-height: 3.1rem; padding: .75rem 1rem; border-radius: 8px; background: #17161e; box-shadow: 0 0 0 1px #ffffff1c; }
+.ask { max-width: 30rem; min-height: 2.6rem; padding: .5rem .9rem; border-radius: 8px; background: #17161e; box-shadow: 0 0 0 1px #ffffff1c; }
 .ask::after { content: ""; display: inline-block; width: 1px; height: 1.1em; margin-left: 2px; vertical-align: -.18em; background: #fff; }
 
 .nums { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; margin-top: 1.8rem; }
@@ -66,7 +81,7 @@ nav .btn:hover { color: #111; }
 .more { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(3rem, 7vh, 4.5rem) 3rem; }
 .more img { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 0 0 1px #ffffff1c; }
 .more .bar { grid-column: 1 / -1; }
-.more .bar img { min-height: 1.8rem; border-radius: 8px; object-fit: cover; }
+.more .bar img { min-height: 1.4rem; border-radius: 8px; object-fit: cover; object-position: 0; }
 .more h2 { margin-top: 1.2rem; }
 .more p { margin-top: .4rem; }
 .all { margin-top: 3rem; }
@@ -87,8 +102,12 @@ nav .btn:hover { color: #111; }
 
 @media (max-width: 44rem) {
   .frame { aspect-ratio: 4 / 5; } /* the video's own tall clips, placed so the clock is never cut */
-  .frame > * { object-position: 50% 30%; }
-  .cap, .more { grid-template-columns: 1fr; }
+  .shot > * { object-position: 50% 30%; }
+  .view { grid-template-columns: 1fr; gap: 1rem; }
+  .arrows { order: 1; } /* under the clip, by the thumb */
+  .arrows span { margin-right: auto; }
+  .names { order: 2; margin-top: 0; }
+  .more { grid-template-columns: 1fr; }
   .more .bar img { min-height: 3.5rem; }
   .nums { gap: 1.5rem; }
   .nums dt { font-size: 1.6rem; white-space: nowrap; }
@@ -100,47 +119,20 @@ nav .btn:hover { color: #111; }
 <nav class="in"><a class="home" href="#top"><img src="img/duskscape-logo.svg" alt=""><span>duskscape.</span></a><a href="features.html">Features</a><a href="#about">About me</a><a class="btn get" href="#download">Download</a></nav>
 
 <main id="top"><div class="in">
-  <section class="hero" data-clip="hero">
-    <h1>A completely overhauled desktop for Windows.</h1>
-    <p>It’s also an alternative to Wallpaper Engine. Free, and coming soon.</p>
-    <div class="acts"><a class="btn" href="#download">Download</a><a href="features.html">See every feature</a></div>
-    <div class="frame"></div>
-    <button class="pause" type="button">Pause the videos</button>
-  </section>
-
-  <section class="part" data-clip="skip">
-    <div class="frame"></div>
-    <div class="cap"><h2>Your music, on your desktop</h2><p>Play, pause and skip without opening anything. The background and buttons take the colours of the album.</p></div>
-  </section>
-
-  <section class="part" data-clip="rings">
-    <div class="frame"></div>
-    <div class="cap"><h2>Moves with the beat</h2><div class="switch" role="group" aria-label="Music rings"><button type="button" aria-pressed="true">With rings</button><button type="button" aria-pressed="false" data-plain="1">Without</button></div></div>
-  </section>
-
-  <section class="part" data-clip="pages">
-    <div class="frame"></div>
-    <div class="cap"><h2>A page for music, games and themes</h2><p>Switch between them at the top of the screen.</p></div>
-  </section>
-
-  <section class="part" data-clip="looks">
-    <div class="frame"></div>
-    <div class="cap"><h2>14 looks, or make your own</h2><p>Each one changes the layout, colours, fonts and background.</p></div>
-  </section>
-
-  <section class="part" data-clip="bars">
-    <div class="frame"></div>
-    <div class="cap"><h2>Classic sound bars too</h2><p>They take the place of the album cover and move with whatever’s playing.</p></div>
-  </section>
-
-  <section class="part" data-clip="claude">
-    <div class="frame"></div>
-    <div class="cap"><h2>Change anything with Claude</h2><div class="ask" aria-label="Make the clock huge and gold. Buttons too."></div></div>
-  </section>
-
-  <section class="part" data-clip="tweaks">
-    <div class="frame"></div>
-    <div class="cap"><h2>Tweaks your PC for you</h2><p>It checks your PC and switches on what suits it. Every change can be undone.</p></div>
+  <section class="view" aria-label="What duskscape. does">
+    <div class="words" aria-live="polite">
+      <div data-clip="hero" class="on"><h1>A completely overhauled desktop for Windows.</h1><p>It’s also an alternative to Wallpaper Engine. Free, and coming soon.</p></div>
+      <div data-clip="skip"><h2>Your music, on your desktop</h2><p>Play, pause and skip without opening anything. The colours come from the album.</p></div>
+      <div data-clip="rings"><h2>Moves with the beat</h2><div class="switch" role="group" aria-label="Music rings"><button type="button" aria-pressed="true">With rings</button><button type="button" aria-pressed="false" data-plain="1">Without</button></div></div>
+      <div data-clip="bars"><h2>Classic sound bars too</h2><p>They take the place of the album cover and move with whatever’s playing.</p></div>
+      <div data-clip="pages"><h2>A page for music, games and themes</h2><p>Switch between them at the top of the screen.</p></div>
+      <div data-clip="looks"><h2>14 looks, or make your own</h2><p>Each one changes the layout, colours, fonts and background.</p></div>
+      <div data-clip="claude"><h2>Change anything with Claude</h2><div class="ask" aria-label="Make the clock huge and gold. Buttons too."></div></div>
+      <div data-clip="tweaks"><h2>Tweaks your PC for you</h2><p>It checks your PC and switches on what suits it. Every change can be undone.</p></div>
+    </div>
+    <div class="arrows"><span>1 / 8</span><button type="button" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="frame" aria-hidden="true"></div>
+    <div class="names"><button type="button" aria-current="true">Desktop</button><button type="button">Music</button><button type="button">Rings</button><button type="button">Sound bars</button><button type="button">Pages</button><button type="button">Looks</button><button type="button">Claude</button><button type="button">Tweaks</button><button class="pause" type="button">Pause</button></div>
   </section>
 
   <section class="part">
@@ -161,7 +153,7 @@ nav .btn:hover { color: #111; }
     <h2>Get duskscape.</h2>
     <p>Free, no account, for Windows 11.</p>
     <!-- once it is out: https://github.com/suhlair/duskscape/releases/latest and the words Download on GitHub -->
-    <div class="acts"><a class="btn soon" href="https://github.com/suhlair">Coming soon on GitHub</a></div>
+    <div class="acts"><a class="btn soon" href="https://github.com/suhlair/duskscape">Coming soon on GitHub</a></div>
   </section>
 </div>
 
@@ -178,37 +170,72 @@ nav .btn:hover { color: #111; }
 const tall = matchMedia("(max-width: 44rem)"), pause = document.querySelector(".pause");
 let stopped = false; // the clips play even with Windows' animations off (the owner's choice); the Pause button stops them
 
-// One clip for each frame. It is fetched only when its frame, or the one before it, is on screen, and plays only while it can be seen.
-const shots = [...document.querySelectorAll("[data-clip]")].map(part => {
-  const clip = part.dataset.clip, frame = part.querySelector(".frame"), video = document.createElement("video");
+// One clip and its words at a time. A clip is fetched when it, or the one beside it, is shown, and plays only while it can be seen.
+const frame = document.querySelector(".frame"), names = [...document.querySelectorAll(".names button:not(.pause)")];
+const shots = [...document.querySelectorAll("[data-clip]")].map(words => {
+  const clip = words.dataset.clip, box = document.createElement("div"), video = document.createElement("video");
   Object.assign(video, { muted: true, loop: true, playsInline: true, preload: "none" });
-  frame.setAttribute("aria-hidden", "true"); frame.append(video);
-  if (clip === "rings") { const w = new Image(); w.className = "without"; w.alt = ""; frame.append(w); }
-  return { clip, frame, video };
+  box.className = words.className ? "shot on" : "shot"; box.append(video); frame.append(box);
+  if (clip === "rings") { const w = new Image(); w.className = "without"; w.alt = ""; box.append(w); }
+  return { clip, words, box, video };
 });
+let cur = 0, seen = true;
+const clipAt = i => shots[(i + shots.length) % shots.length];
+function load(s) {
+  const base = `v/${s.clip}${tall.matches ? "-t" : ""}`;
+  if (s.base === base) return;
+  s.base = base; s.video.poster = base + ".webp"; s.video.src = base + ".mp4"; s.video.preload = "auto";
+  const w = s.box.querySelector(".without"); if (w) w.src = base.replace("rings", "plain") + ".webp";
+}
 function look() {
-  for (const s of shots) {
-    const r = s.frame.getBoundingClientRect(), seen = r.top < innerHeight && r.bottom > 0, base = `v/${s.clip}${tall.matches ? "-t" : ""}`;
-    if (r.top < innerHeight * 2 && r.bottom > 0 && s.base !== base) {
-      s.base = base; s.video.poster = base + ".webp"; s.video.src = base + ".mp4";
-      const w = s.frame.querySelector(".without"); if (w) w.src = base.replace("rings", "plain") + ".webp";
-    }
-    s.on = seen;
-    if (seen && !document.hidden && !stopped) { if (s.video.paused) s.video.play().catch(() => {}); } // (refused, as on a phone saving power: its first picture stays)
+  const r = frame.getBoundingClientRect(); seen = r.top < innerHeight && r.bottom > 0;
+  [clipAt(cur), clipAt(cur + 1), clipAt(cur - 1)].forEach(load);
+  shots.forEach((s, i) => {
+    if (i === cur && seen && !document.hidden && !stopped) { if (s.video.paused) s.video.play().catch(() => {}); } // (refused, as on a phone saving power: its first picture stays)
     else s.video.pause();
-  }
+  });
   type();
 }
+function go(to, way) {
+  to = (to + shots.length) % shots.length;
+  if (to === cur) return;
+  const old = shots[cur], now = shots[to], time = { duration: 550, easing: "cubic-bezier(.2, .7, .2, 1)" };
+  way = way || Math.sign(to - cur); cur = to;
+  shots.forEach((s, i) => { s.box.getAnimations().forEach(a => a.cancel()); s.box.classList.toggle("on", i === cur); s.words.classList.toggle("on", i === cur); });
+  names.forEach((b, i) => i === cur ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current"));
+  document.querySelector(".arrows span").textContent = `${cur + 1} / ${shots.length}`;
+  // (it slides with Windows’ animations off too: only a click moves it, and the owner chose it)
+  old.box.animate([{ visibility: "visible", transform: "none" }, { visibility: "visible", transform: `translateX(${way * -100}%)` }], time);
+  now.box.animate([{ transform: `translateX(${way * 100}%)` }, { transform: "none" }], time);
+  now.words.animate([{ opacity: 0, transform: `translateX(${way * 2}rem)` }, { opacity: 1, transform: "none" }], time);
+  if (now.video.readyState) now.video.currentTime = 0;
+  look();
+}
+const [back, next] = document.querySelectorAll(".arrows button");
+back.addEventListener("click", () => go(cur - 1, -1));
+next.addEventListener("click", () => go(cur + 1, 1));
+names.forEach((b, i) => { b.addEventListener("click", () => go(i)); b.addEventListener("pointerenter", () => load(shots[i])); });
+addEventListener("keydown", e => {
+  if (!seen || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+  if (e.key === "ArrowRight") go(cur + 1, 1); else if (e.key === "ArrowLeft") go(cur - 1, -1);
+});
+let down = null;
+frame.addEventListener("touchstart", e => { down = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
+frame.addEventListener("touchend", e => {
+  if (!down) return;
+  const x = e.changedTouches[0].clientX - down.clientX, y = e.changedTouches[0].clientY - down.clientY; down = null;
+  if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y)) go(cur - Math.sign(x), -Math.sign(x));
+});
 addEventListener("scroll", look, { passive: true });
 addEventListener("resize", look);
 document.addEventListener("visibilitychange", look);
-pause.addEventListener("click", () => { stopped = !stopped; pause.textContent = stopped ? "Play the videos" : "Pause the videos"; look(); });
+pause.addEventListener("click", () => { stopped = !stopped; pause.textContent = stopped ? "Play" : "Pause"; look(); });
 
 // With and without the rings
 const switches = [...document.querySelectorAll(".switch button")];
 switches.forEach(b => b.addEventListener("click", () => {
   switches.forEach(x => x.setAttribute("aria-pressed", x === b));
-  shots.find(s => s.clip === "rings").frame.classList.toggle("plain", "plain" in b.dataset);
+  shots.find(s => s.clip === "rings").box.classList.toggle("plain", "plain" in b.dataset);
 }));
 
 // What you'd tell Claude, typed in step with its clip
@@ -216,7 +243,7 @@ const ask = document.querySelector(".ask"), line = ask.getAttribute("aria-label"
 let typing = 0;
 function type() {
   cancelAnimationFrame(typing);
-  if (!claude.on) return;
+  if (clipAt(cur) !== claude || !seen) return;
   const t = claude.video.currentTime, [a, b] = tall.matches ? [.1, 1.2] : [.3, 2.6];
   ask.textContent = line.slice(0, Math.round(line.length * Math.min(1, Math.max(0, (t - a) / (b - a)))));
   typing = requestAnimationFrame(type);
