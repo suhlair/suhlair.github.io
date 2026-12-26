@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>duskscape. Every feature</title>
+<meta name="description" content="Everything duskscape. does: music, live backgrounds, looks, games, its own taskbar, search and PC tweaks. Free, for Windows 11.">
+<meta property="og:title" content="duskscape. Every feature">
+<meta property="og:description" content="Music, live backgrounds, looks, games, its own taskbar, search and PC tweaks. Free, for Windows 11.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://suhlair.github.io/img/f-home.webp">
+<meta name="theme-color" content="#0b0a10">
+<link rel="icon" href="img/duskscape-logo-small.svg" type="image/svg+xml">
+<style>
+:root { --dark: #0b0a10; --soft: #ffffffc4; --gutter: clamp(1.25rem, 5vw, 5.5rem); color-scheme: dark; scroll-behavior: smooth; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--dark); color: #fff; font: 500 1.125rem/1.5 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+nav, header, section, footer { max-width: 100rem; margin-inline: auto; padding-inline: var(--gutter); }
+
+nav { display: flex; align-items: center; gap: .6rem; padding-block: 1.1rem; }
+nav .home { display: flex; align-items: center; gap: .6rem; margin-right: auto; font-weight: 700; font-size: 1.3rem; letter-spacing: -.03em; text-decoration: none; }
+nav img { width: 2rem; height: 2rem; }
+nav a:not(.home) { white-space: nowrap; padding: .35rem 1rem; border-radius: 99px; text-decoration: none; }
+nav a.get:not(.home) { background: #fff; color: #111; font-weight: 650; }
+nav a.get:not(.home):hover { background: #ffffffd8; }
+nav a:not(.home, .get):hover, .jump a:hover { background: #ffffff2e; }
+
+header { padding-block: clamp(3rem, 9vh, 6rem) 0; }
+h1, h2 { font-weight: 700; line-height: 1.06; letter-spacing: -.025em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 5.4vw, 6.25rem); }
+h2 { font-size: clamp(2.1rem, 3.4vw, 3.75rem); }
+header p { margin-top: 1.1rem; max-width: 46ch; color: var(--soft); font-size: 1.25rem; }
+.jump { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2.2rem; }
+.jump a { padding: .4rem 1.1rem; border-radius: 99px; background: #ffffff17; text-decoration: none; }
+
+/* the name and picture stay beside their list while it scrolls */
+section { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.5rem clamp(2rem, 5vw, 5.5rem); align-items: start; padding-top: clamp(5rem, 15vh, 9rem); }
+.top { position: sticky; top: 2.5rem; }
+.top img { display: block; width: 100%; height: auto; margin-top: 1.6rem; border-radius: clamp(12px, 1.4vw, 20px); box-shadow: 0 0 0 1px #ffffff24; }
+ul { list-style: none; }
+li { padding: 1.1rem 0; border-top: 1px solid #ffffff1f; }
+li:first-child { border-top: 0; }
+section:not(.wide) li:first-child { padding-top: 0; }
+h3 { font-size: 1.25rem; font-weight: 650; line-height: 1.3; letter-spacing: -.01em; }
+h3 span { margin-left: .4rem; color: #ffffffa0; font-size: 1rem; font-weight: 500; letter-spacing: 0; white-space: nowrap; }
+li p { margin-top: .2rem; max-width: 52ch; color: var(--soft); }
+.wide { grid-template-columns: 1fr; }
+.wide .top { position: static; }
+.wide .top img { min-height: 1.8rem; object-fit: cover; }
+.wide ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 23rem), 1fr)); gap: 0 clamp(2rem, 4vw, 4rem); }
+.wide li { border-top: 0; }
+
+footer { display: grid; justify-items: center; gap: .4rem; padding-block: clamp(7rem, 20vh, 12rem); text-align: center; color: var(--soft); }
+footer img { width: 7rem; height: auto; }
+footer strong { color: #fff; font-size: clamp(1.4rem, 2.4vw, 2.1rem); font-weight: 650; }
+.credit { margin-top: 2rem; font-size: 1rem; }
+
+@media (max-width: 60rem) {
+  section { grid-template-columns: 1fr; }
+  .top { position: static; }
+  section:not(.wide) li:first-child { padding-top: 1.1rem; }
+}
+@media (max-width: 40rem) { nav { gap: .4rem; } nav .home span { position: absolute; clip-path: inset(50%); } .wide .top img { min-height: 3.75rem; } nav a:not(.home) { padding-inline: .7rem; } }
+@media (prefers-reduced-motion: reduce) { :root { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<nav><a class="home" href="./"><img src="img/duskscape-logo.svg" alt=""><span>duskscape.</span></a><a href="features.html" aria-current="page">Features</a><a href="./#about">About me</a><a class="get" href="./#download">Download</a></nav>
+<main>
+  <header>
+    <h1>Everything duskscape. does.</h1>
+    <p>“Optional” means it’s off until you switch it on, so you only get what you want.</p>
+    <div class="jump"><a href="#home">Home</a><a href="#music">Music</a><a href="#backgrounds">Live backgrounds</a><a href="#looks">Looks</a><a href="#edit">Change anything</a><a href="#games">Games</a><a href="#taskbar">Taskbar</a><a href="#search">Search</a><a href="#pc">PC tools</a><a href="#yours">Light and private</a></div>
+  </header>
+
+  <section id="home">
+    <div class="top"><h2>Home</h2><img src="img/f-home.webp" width="1600" height="900" alt="The main screen: album cover, clock, the song playing with its buttons, and icons for apps and games"></div>
+    <ul>
+      <li><h3>Your whole desktop in one place</h3><p>Clock, music, apps, games and folders, behind your windows where the desktop normally is.</p></li>
+      <li><h3>Five layouts</h3><p>Cover, Minimal, Stage, Headline, or Empty, where you add only the parts you want.</p></li>
+      <li><h3>Finds your things for you</h3><p>The first setup lists your apps, Steam games and folders. Untick what you don’t want.</p></li>
+      <li><h3>Sound switcher</h3><p>Change where your sound plays without opening Windows settings.</p></li>
+      <li><h3>Microphone switch <span>Optional</span></h3><p>Pick your microphone or mute it.</p></li>
+      <li><h3>Weather, to-do list and calendar <span>Optional</span></h3><p>Small cards on the main screen.</p></li>
+      <li><h3>Rests when you’re away <span>Optional</span></h3><p>After a minute it calms down to the clock and your song. Move the mouse and it all comes back.</p></li>
+      <li><h3>PC stats in the corner <span>Optional</span></h3><p>Processor, memory and graphics use, always in view.</p></li>
+      <li><h3>Your normal right-click menu</h3><p>Right-click the background for the usual Windows desktop menu.</p></li>
+    </ul>
+  </section>
+
+  <section id="music">
+    <div class="top"><h2>Music</h2><img src="img/f-music.webp" width="1600" height="900" loading="lazy" alt="The Music page: a big album cover beside the song, its progress bar and buttons, on a background made from the cover"></div>
+    <ul>
+      <li><h3>Play, pause and skip</h3><p>Right on the desktop, with a volume slider and a progress bar you can click to jump.</p></li>
+      <li><h3>Album colours <span>Optional</span></h3><p>The buttons, icons and bars take their colour from the cover that’s playing.</p></li>
+      <li><h3>Up next <span>Optional</span></h3><p>See Spotify’s queue, and the next song’s name under the buttons.</p></li>
+      <li><h3>Volume for each app</h3><p>Turn the game down and keep the music up.</p></li>
+      <li><h3>Music rings <span>Optional</span></h3><p>Silk or chrome rings that move out with the beat, or a circle of sound bars.</p></li>
+      <li><h3>Classic sound bars <span>Optional</span></h3><p>A visualizer in the album’s colour, in place of the cover.</p></li>
+      <li><h3>Vinyl record <span>Optional</span></h3><p>The cover becomes the label of a record that turns while music plays.</p></li>
+      <li><h3>Keyboard lights <span>Optional</span></h3><p>A Wooting keyboard can glow in the album’s colour.</p></li>
+    </ul>
+  </section>
+
+  <section id="backgrounds">
+    <div class="top"><h2>Live backgrounds</h2><img src="img/f-rings.webp" width="1600" height="900" loading="lazy" alt="Gold music rings spreading across the whole screen behind the clock and apps"></div>
+    <ul>
+      <li><h3>Your album cover</h3><p>Blurred behind everything, and it changes with each song.</p></li>
+      <li><h3>Pictures, videos and GIFs</h3><p>Use one of your own, or a folder of them as a slideshow.</p></li>
+      <li><h3>Layers</h3><p>Lay up to four see-through pictures on top, for depth.</p></li>
+      <li><h3>Motion <span>Optional</span></h3><p>The background drifts slowly, or shifts a little with your mouse.</p></li>
+      <li><h3>Pulse <span>Optional</span></h3><p>It glows or zooms on every bass beat.</p></li>
+      <li><h3>Dust, snow, soft lights or stars <span>Optional</span></h3><p>Small things drifting over the background.</p></li>
+      <li><h3>Time of day <span>Optional</span></h3><p>Darker at night, warmer in the evening.</p></li>
+      <li><h3>Other monitors</h3><p>The same background, plain colours, or a different picture, video or slideshow.</p></li>
+      <li><h3>Easy on your PC</h3><p>Videos pause while a window or game covers them, and can pause on battery.</p></li>
+    </ul>
+  </section>
+
+  <section id="looks">
+    <div class="top"><h2>Looks</h2><img src="img/f-themes.webp" width="1600" height="900" loading="lazy" alt="The Themes page: ready-made looks as small pictures, and fourteen colour themes"></div>
+    <ul>
+      <li><h3>14 ready-made looks</h3><p>See each one before you use it, and undo it if you change your mind.</p></li>
+      <li><h3>14 colour themes</h3><p>Or pick any colour you like.</p></li>
+      <li><h3>Three styles</h3><p>Mix, Solid and Neon.</p></li>
+      <li><h3>Share your look</h3><p>Save it as one file and send it to a friend, or load theirs.</p></li>
+      <li><h3>Animations</h3><p>Pages fly in from the sides and the clock drops in. Choose full, subtle or none.</p></li>
+      <li><h3>Bigger text and high contrast <span>Optional</span></h3><p>Two switches that make everything easier to read.</p></li>
+    </ul>
+  </section>
+
+  <section id="edit">
+    <div class="top"><h2>Change anything</h2><img src="img/edit.webp" width="1600" height="874" loading="lazy" alt="Edit look open on the right, with one app icon picked on the main screen"></div>
+    <ul>
+      <li><h3>Click it, change it</h3><p>Colour, outline, roundness, size and font, for one thing or a whole group.</p></li>
+      <li><h3>Drag it anywhere</h3><p>Move and stretch any part of the main screen.</p></li>
+      <li><h3>Add your own</h3><p>Text, shapes, pictures, icons, clocks, music buttons and app shortcuts, on your other monitors too.</p></li>
+      <li><h3>Live PC stats</h3><p>Processor, memory, graphics, network, disk or battery, as a ring, bar, number or graph.</p></li>
+      <li><h3>Make widgets</h3><p>Join several things into one widget, and save it as a file to share.</p></li>
+      <li><h3>Your own fonts</h3><p>Load a font file without installing it in Windows.</p></li>
+      <li><h3>Change it with Claude</h3><p>Tell an AI coding tool what you want. duskscape. comes with a guide that explains itself to it.</p></li>
+    </ul>
+  </section>
+
+  <section id="games">
+    <div class="top"><h2>Games</h2><img src="img/f-games.webp" width="1600" height="900" loading="lazy" alt="The Games page: the last game played in a banner with a Play button, and the others as cover art with hours played"></div>
+    <ul>
+      <li><h3>All your games on one page</h3><p>Steam games show up by themselves, and you can add any other.</p></li>
+      <li><h3>Jump back in</h3><p>Your last game sits at the top with a Play button.</p></li>
+      <li><h3>Hours played</h3><p>From Steam, and duskscape. counts the rest itself.</p></li>
+      <li><h3>Covers or icons</h3><p>Sort by recent, name, size or most played.</p></li>
+      <li><h3>Game mode <span>Optional</span></h3><p>While a game fills the screen, duskscape. sleeps and closes the apps you picked. They open again when you stop.</p></li>
+      <li><h3>A setup for each game</h3><p>Choose which taskbar shows, what the Windows key does and what closes, game by game.</p></li>
+    </ul>
+  </section>
+
+  <section id="taskbar" class="wide">
+    <div class="top"><h2>Taskbar</h2><img src="img/taskbar.webp" width="3000" height="96" loading="lazy" alt="duskscape.'s taskbar: the icons of open apps, the song playing with its buttons, and the time"></div>
+    <ul>
+      <li><h3>Starts with your pinned apps</h3><p>The same ones you had on the Windows taskbar. Drag them to reorder.</p></li>
+      <li><h3>Live previews</h3><p>Hover an app to see its windows, moving.</p></li>
+      <li><h3>Snap windows</h3><p>Send a window to a half, a corner or the whole screen from its preview.</p></li>
+      <li><h3>Music on the bar</h3><p>The song and its buttons, while the main screen is covered.</p></li>
+      <li><h3>Calendar and notifications</h3><p>Click the clock.</p></li>
+      <li><h3>Background apps</h3><p>Discord, Steam and the rest, behind the “^” button.</p></li>
+      <li><h3>Clear, blurred, frosted or your own colour</h3><p>It can also match the window above it.</p></li>
+      <li><h3>Slides away <span>Optional</span></h3><p>It hides until your mouse touches the bottom of the screen.</p></li>
+      <li><h3>On every monitor</h3><p>Icons in the centre or on the left.</p></li>
+      <li><h3>Not for you?</h3><p>Switch it off and the Windows taskbar comes back.</p></li>
+    </ul>
+  </section>
+
+  <section id="search">
+    <div class="top"><h2>Search</h2><img src="img/search.webp" width="1080" height="590" loading="lazy" alt="Search for the word camera, with an app, Windows settings and files in one list"></div>
+    <ul>
+      <li><h3>One box for everything</h3><p>Apps, Windows settings, files and folders. Just start typing.</p></li>
+      <li><h3>Do more with a result</h3><p>Run as administrator, open where it’s kept, or add it to the main screen.</p></li>
+      <li><h3>All your apps, A to Z</h3><p>The full list when you haven’t typed anything.</p></li>
+      <li><h3>Windows key <span>Optional</span></h3><p>Tap it to open this search. Shortcuts like Windows+E still work.</p></li>
+      <li><h3>Clipboard <span>Optional</span></h3><p>The last 25 things you copied, never saved to disk.</p></li>
+      <li><h3>Screenshots <span>Optional</span></h3><p>A button on the main screen and in search.</p></li>
+    </ul>
+  </section>
+
+  <section id="pc">
+    <div class="top"><h2>PC tools</h2><img src="img/f-tweaks.webp" width="1600" height="900" loading="lazy" alt="The Tweaks page after switching on 18 tweaks, with an Undo beside each one"></div>
+    <ul>
+      <li><h3>Check my PC <span>Optional</span></h3><p>Looks at your PC, picks the tweaks that suit it, and switches them on in one click.</p></li>
+      <li><h3>About 50 Windows tweaks <span>Optional</span></h3><p>Faster games, fewer ads, more privacy, less clutter. Each says what it does and what it costs.</p></li>
+      <li><h3>Undo</h3><p>For each tweak, or all of them at once.</p></li>
+      <li><h3>Startup apps <span>Optional</span></h3><p>See what opens with Windows and switch it off.</p></li>
+      <li><h3>Remove apps you never asked for <span>Optional</span></h3><p>The ones that came with Windows.</p></li>
+      <li><h3>Advice for your parts <span>Optional</span></h3><p>Memory speed, BIOS and overclocking, for the hardware you have.</p></li>
+      <li><h3>System page</h3><p>Processor, memory, graphics card, storage and Recycle Bin, and what’s filling your memory and drive.</p></li>
+      <li><h3>Biggest files and duplicates</h3><p>Find what fills your drive. Anything you remove goes to the Recycle Bin.</p></li>
+      <li><h3>Close frozen apps, clear temp files, quick notes <span>Optional</span></h3><p>Three more tools for the System page.</p></li>
+    </ul>
+  </section>
+
+  <section id="yours" class="wide">
+    <div class="top"><h2>Light and private</h2></div>
+    <ul>
+      <li><h3>Barely uses your PC</h3><p>Under 40 MB of memory and under 0.5% of the processor, on average with music playing, rings off, on a Ryzen 9 7900X.</p></li>
+      <li><h3>No account</h3><p>Nothing to sign up for.</p></li>
+      <li><h3>Stays on your PC</h3><p>It goes online only for the weather, covers in Spotify’s queue and news of a new version. All three are off until you switch them on.</p></li>
+      <li><h3>Never updates by itself</h3><p>It can tell you there’s a new version. You decide.</p></li>
+      <li><h3>Backup</h3><p>One file with your settings, looks, pins, notes and to-dos.</p></li>
+      <li><h3>A way out</h3><p>Ctrl+Alt+Backspace brings the Windows taskbar back and restarts duskscape.</p></li>
+      <li><h3>Free</h3><p>Use it, change it and share it. Just don’t sell it.</p></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <img src="img/duskscape-logo.svg" width="112" height="112" alt="">
+  <strong>Free. Coming soon.</strong>
+  <p>For Windows 11</p>
+  <p class="credit">Songs shown: “Milk, me” by Roshina, “Passionate Highs” by Snow Strippers, “Figure Eight” by Suzy Sheer.</p>
+</footer>
+</body>
+</html>
